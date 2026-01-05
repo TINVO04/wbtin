@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tin Vo - Creative Developer Portfolio | Full-stack Developer specializing in Web & Mobile Development with Flutter, Laravel, and Modern Technologies" />
+  <meta name="keywords" content="developer, portfolio, creative developer, web development, flutter, laravel, full-stack" />
+  <meta name="author" content="Tin Vo" />
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Tin Vo - Creative Developer" />
+  <meta property="og:description" content="Full-stack Developer specializing in Web & Mobile Development" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/avatar2.jpg" />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  
+  <!-- Title -->
+  <title>Tin Vo - Creative Developer</title>
+  
+  <!-- Google Fonts - Prismatic Flow Design System -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="assets/images/bg2.mp4" as="video" type="video/mp4" />
+  <link rel="preload" href="assets/music/4.mp3" as="audio" type="audio/mpeg" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Main Stylesheet - Modern Pro Design -->
+  <link rel="stylesheet" href="styles-modern-pro.css" />
+</head>
+
+<body>
+  
+  <!-- ============================================
+       INTRO SCREEN - CLICK TO ENTER
+       ============================================ -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-content">
+      <h1 class="intro-title">VIBE<span class="intro-accent">CODER</span></h1>
+      <p class="intro-subtitle">AI-Powered Developer Portfolio</p>
+      <div class="intro-click">
+        <span class="intro-click-text">Click to Enter</span>
+        <div class="intro-click-ripple"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ============================================
+       ADVANCED VISUAL EFFECTS OVERLAY
+       Spotlight, Particles, Grid, Scan Lines
+       ============================================ -->
+  <div class="fx-overlay" aria-hidden="true">
+    <!-- Floating Particles -->
+    <div class="fx-particles" id="particles"></div>
+  </div>
+  
+  <!-- ============================================
+       NAVIGATION BAR
+       Fixed navigation with smooth scroll links
+       ============================================ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar__container">
+      <!-- Logo -->
+      <div class="navbar__logo">
+        <a href="#hero" class="navbar__logo-link" aria-label="Home">
+          <span class="navbar__logo-text">VIBE<span class="navbar__logo-accent">CODER</span></span>
+        </a>
+      </div>
+      
+      <!-- Navigation Links -->
+      <ul class="navbar__menu" role="menubar">
+        <li class="navbar__item" role="none">
+          <a href="#hero" class="navbar__link" role="menuitem" data-scroll-to="hero">
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="navbar__item" role="none">
+          <a href="#about" class="navbar__link" role="menuitem" data-scroll-to="about">
+            <span>About</span>
+          </a>
+        </li>
+        <li class="navbar__item" role="none">
+          <a href="#projects" class="navbar__link" role="menuitem" data-scroll-to="projects">
+            <span>Projects</span>
+          </a>
+        </li>
+        <li class="navbar__item" role="none">
+          <a href="#contact" class="navbar__link" role="menuitem" data-scroll-to="contact">
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Mobile Menu Toggle -->
+      <button class="navbar__toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="navbar__toggle-icon"></span>
+        <span class="navbar__toggle-icon"></span>
+        <span class="navbar__toggle-icon"></span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- ============================================
+       SCROLL PROGRESS INDICATOR
+       Shows scroll progress through the page
+       ============================================ -->
+  <div class="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+    <div class="scroll-progress__bar"></div>
+  </div>
+  
+  <!-- ============================================
+       SECTION INDICATORS (Dots Navigation)
+       Visual indicator of current section
+       ============================================ -->
+  <div class="section-indicators" aria-label="Section navigation">
+    <button class="section-indicator active" data-section="hero" aria-label="Go to Hero section"></button>
+    <button class="section-indicator" data-section="about" aria-label="Go to About section"></button>
+    <button class="section-indicator" data-section="projects" aria-label="Go to Projects section"></button>
+    <button class="section-indicator" data-section="contact" aria-label="Go to Contact section"></button>
+  </div>
+  
+  <!-- ============================================
+       MAIN CONTENT CONTAINER
+       Contains all full-screen sections
+       ============================================ -->
+  <main class="main-container" role="main">
+    
+    <!-- ============================================
+         HERO SECTION - 100vh
+         Video background with animated text and CTAs
+         ============================================ -->
+    <section id="hero" class="section section--hero" data-section="hero">
+      <!-- Video Background -->
+      <div class="hero__video-container">
+        <video class="hero__video" autoplay muted loop playsinline aria-hidden="true">
+          <source src="assets/images/bg2.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="hero__video-overlay"></div>
+      </div>
+      
+      <!-- Hero Content -->
+      <div class="hero__content" data-animate="fade-up">
+        <!-- Greeting Text -->
+        <div class="hero__greeting" data-animate="fade-up" data-animate-delay="100">
+          <span class="hero__greeting-text">Xin chào, tôi là</span>
+        </div>
+        
+        <!-- Main Name Display -->
+        <h1 class="hero__title" data-animate="fade-up" data-animate-delay="200">
+          <span class="hero__title-text">TIN VO</span>
+        </h1>
+        
+        <!-- Animated Tagline with Typewriter Effect -->
+        <div class="hero__tagline" data-animate="fade-up" data-animate-delay="300">
+          <span class="hero__tagline-prefix">Một</span>
+          <span class="hero__tagline-dynamic" id="heroTagline">Lập Trình Viên Sáng Tạo</span>
+        </div>
+        
+        <!-- Description -->
+        <p class="hero__description" data-animate="fade-up" data-animate-delay="400">
+          Tạo nên những trải nghiệm số đẹp mắt với code, sáng tạo và đam mê.
+          <br />
+          Chuyên viên phát triển full-stack trong lĩnh vực web & mobile.
+        </p>
+        
+        <!-- CTA Buttons -->
+        <div class="hero__cta" data-animate="fade-up" data-animate-delay="500">
+          <a href="#projects" class="btn btn--primary" data-scroll-to="projects">
+            <span>Xem Công Việc</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn--secondary" data-scroll-to="contact">
+            <span>Liên Hệ</span>
+            <i class="fas fa-paper-plane"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Scroll Down Indicator -->
+      <div class="hero__scroll-indicator" data-animate="fade-up" data-animate-delay="600">
+        <div class="scroll-indicator">
+          <span class="scroll-indicator__text">Cuộn Xuống</span>
+          <div class="scroll-indicator__mouse">
+            <div class="scroll-indicator__wheel"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Floating Particles -->
+      <div class="hero__particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+    </section>
+    
+    <!-- ============================================
+         ABOUT SECTION - 100vh
+         Profile info and skills showcase
+         ============================================ -->
+    <section id="about" class="section section--about" data-section="about">
+      <!-- Video Background -->
+      <div class="section__video-container">
+        <video class="section__video" autoplay muted loop playsinline aria-hidden="true">
+          <source src="assets/images/bg2.mp4" type="video/mp4" />
+        </video>
+        <div class="section__video-overlay"></div>
+      </div>
+      
+      <div class="section__container">
+        
+        <!-- Section Header -->
+        <div class="section__header" data-animate="fade-up">
+          <span class="section__label">Tìm Hiểu Thêm</span>
+          <h2 class="section__title">Giới Thiệu</h2>
+          <div class="section__divider"></div>
+        </div>
+        
+        <!-- About Content Grid -->
+        <div class="about__grid">
+          
+          <!-- Left Column: Profile Image -->
+          <div class="about__image-wrapper" data-animate="fade-right">
+            <div class="about__image-container">
+              <div class="about__image-holographic"></div>
+              <img src="assets/images/avatar2.jpg?v=2" alt="Tin Vo - Profile Photo" class="about__image" />
+              <div class="about__image-border"></div>
+              <div class="about__image-glow"></div>
+            </div>
+          </div>
+          
+          <!-- Right Column: Info & Skills -->
+          <div class="about__content">
+            
+            <!-- Bio -->
+            <div class="about__bio" data-animate="fade-left" data-animate-delay="100">
+              <h3 class="about__bio-title">AI-Powered Developer & Creative Problem Solver</h3>
+              <p class="about__bio-text">
+                Xin chào! Mình là <strong>Tin Vo</strong>, một sinh viên Công nghệ Thông tin với phong cách 
+                <strong>"Vibe Coding"</strong> - sử dụng AI như một công cụ mạnh mẽ để biến ý tưởng thành 
+                sản phẩm. Mình không giỏi code thuần túy, nhưng mình biết cách <strong>tối ưu hóa AI</strong> 
+                (ChatGPT, GitHub Copilot, Claude) để xây dựng ứng dụng web và mobile chất lượng cao.
+              </p>
+              <p class="about__bio-text">
+                Thay vì gõ từng dòng code, mình tập trung vào <strong>prompt engineering</strong>, 
+                <strong>kiến trúc hệ thống</strong>, và <strong>giải quyết vấn đề</strong>. Với sự hỗ trợ 
+                của AI, mình đã tạo ra nhiều project với Flutter, Laravel, và các công nghệ hiện đại - 
+                chứng minh rằng tương lai của lập trình không chỉ là viết code, mà là biết <em>cách làm việc 
+                với AI một cách thông minh</em>.
+              </p>
+            </div>
+            
+            <!-- Stats Counter -->
+            <div class="about__stats" data-animate="fade-left" data-animate-delay="200">
+              <div class="stat-card">
+                <div class="stat-card__value" data-counter="3">0</div>
+                <div class="stat-card__label">Năm Kinh Nghiệm</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value" data-counter="20">0</div>
+                <div class="stat-card__label">Dự Án Hoàn Thành</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value" data-counter="15">0</div>
+                <div class="stat-card__label">Công Nghệ</div>
+              </div>
+            </div>
+            
+            <!-- Skills Grid -->
+            <div class="about__skills" data-animate="fade-left" data-animate-delay="300">
+              <h4 class="about__skills-title">Công Nghệ & Chuyên Môn</h4>
+              
+              <div class="skill-category">
+                <div class="skill-category__header">
+                  <i class="fas fa-code"></i>
+                  <span>Lập Trình Frontend</span>
+                </div>
+                <div class="skill-tags">
+                  <span class="skill-tag">HTML5</span>
+                  <span class="skill-tag">CSS3</span>
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">Flutter</span>
+                </div>
+              </div>
+              
+              <div class="skill-category">
+                <div class="skill-category__header">
+                  <i class="fas fa-server"></i>
+                  <span>Lập Trình Backend</span>
+                </div>
+                <div class="skill-tags">
+                  <span class="skill-tag">Laravel</span>
+                  <span class="skill-tag">PHP</span>
+                  <span class="skill-tag">Node.js</span>
+                  <span class="skill-tag">Supabase</span>
+                  <span class="skill-tag">MySQL</span>
+                </div>
+              </div>
+              
+              <div class="skill-category">
+                <div class="skill-category__header">
+                  <i class="fas fa-tools"></i>
+                  <span>Công Cụ & Khác</span>
+                </div>
+                <div class="skill-tags">
+                  <span class="skill-tag">Git</span>
+                  <span class="skill-tag">VS Code</span>
+                  <span class="skill-tag">Figma</span>
+                  <span class="skill-tag">Cisco Networking</span>
+                  <span class="skill-tag">VirtualBox</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- ============================================
+         SKILLS & EXPERTISE SECTION - 100vh
+         Showcase technical skills and expertise
+         ============================================ -->
+    <section id="projects" class="section section--projects" data-section="projects">
+      <!-- Video Background -->
+      <div class="section__video-container">
+        <video class="section__video" autoplay muted loop playsinline aria-hidden="true">
+          <source src="assets/images/bg2.mp4" type="video/mp4" />
+        </video>
+        <div class="section__video-overlay"></div>
+      </div>
+      
+      <div class="section__container">
+        
+        <!-- Section Header -->
+        <div class="section__header" data-animate="fade-up">
+          <span class="section__label">Mình Giỏi Nhất</span>
+          <h2 class="section__title">Kỹ Năng & Chuyên Môn</h2>
+          <div class="section__divider"></div>
+        </div>
+        
+        <!-- Projects Grid -->
+        <div class="projects__grid">
+          
+          <!-- Skill Card 1 - Web Development -->
+          <article class="project-card" data-animate="fade-up" data-animate-delay="100">
+            <div class="project-card__image-wrapper">
+              <img src="assets/images/pro1.jpg" alt="Web Development" class="project-card__image" />
+              <div class="skill-card__icon">
+                <i class="fas fa-code fa-4x"></i>
+              </div>
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">Phát Triển Web</h3>
+              <p class="project-card__description">
+                Xây dựng website responsive, hiện đại với HTML5, CSS3, JavaScript. 
+                Thành thạo các framework như Laravel và thư viện UI tiên tiến.
+              </p>
+              <div class="project-card__tags">
+                <span class="tech-tag">HTML/CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Laravel</span>
+                <span class="tech-tag">PHP</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Skill Card 2 - Mobile Development -->
+          <article class="project-card" data-animate="fade-up" data-animate-delay="200">
+            <div class="project-card__image-wrapper">
+              <img src="assets/images/pro2.jpg" alt="Mobile Development" class="project-card__image" />
+              <div class="skill-card__icon">
+                <i class="fas fa-mobile-alt fa-4x"></i>
+              </div>
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">Phát Triển Mobile</h3>
+              <p class="project-card__description">
+                Phát triển ứng dụng di động đa nền tảng với Flutter và Dart. 
+                Tích hợp API, Firebase và các dịch vụ backend hiện đại.
+              </p>
+              <div class="project-card__tags">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">Firebase</span>
+                <span class="tech-tag">REST API</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Skill Card 3 - Database & Backend -->
+          <article class="project-card" data-animate="fade-up" data-animate-delay="300">
+            <div class="project-card__image-wrapper">
+              <img src="assets/images/pro3.jpg" alt="Database & Backend" class="project-card__image" />
+              <div class="skill-card__icon">
+                <i class="fas fa-database fa-4x"></i>
+              </div>
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">Cơ Sở Dữ Liệu & Backend</h3>
+              <p class="project-card__description">
+                Thiết kế và quản lý cơ sở dữ liệu, xây dựng backend API. 
+                Làm việc với MySQL, Supabase và hệ thống lưu trữ cloud.
+              </p>
+              <div class="project-card__tags">
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Supabase</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">API Design</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Skill Card 4 - AI Tools & Prompt Engineering -->
+          <article class="project-card" data-animate="fade-up" data-animate-delay="400">
+            <div class="project-card__image-wrapper">
+              <img src="assets/images/pro4.jpg" alt="AI Tools & Prompt Engineering" class="project-card__image" />
+              <div class="skill-card__icon">
+                <i class="fas fa-robot fa-4x"></i>
+              </div>
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">AI Tools & Prompt Engineering</h3>
+              <p class="project-card__description">
+                Tối ưu hóa quy trình phát triển bằng AI. Sử dụng ChatGPT, Copilot, Claude 
+                để xây dựng ứng dụng nhanh chóng và hiệu quả hơn.
+              </p>
+              <div class="project-card__tags">
+                <span class="tech-tag">ChatGPT</span>
+                <span class="tech-tag">GitHub Copilot</span>
+                <span class="tech-tag">Claude AI</span>
+                <span class="tech-tag">Prompt Engineering</span>
+              </div>
+            </div>
+          </article>
+          
+        </div>
+        
+        <!-- View More Button -->
+        <div class="projects__cta" data-animate="fade-up" data-animate-delay="500">
+          <a href="https://github.com/TINVO04" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            <span>Xem Tất Cả Trên GitHub</span>
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- ============================================
+         CONTACT SECTION - 100vh
+         Contact form and social links
+         ============================================ -->
+    <section id="contact" class="section section--contact" data-section="contact">
+      <!-- Video Background -->
+      <div class="section__video-container">
+        <video class="section__video" autoplay muted loop playsinline aria-hidden="true">
+          <source src="assets/images/bg2.mp4" type="video/mp4" />
+        </video>
+        <div class="section__video-overlay"></div>
+      </div>
+      
+      <div class="section__container">
+        
+        <!-- Section Header -->
+        <div class="section__header" data-animate="fade-up">
+          <span class="section__label">Kết Nối</span>
+          <h2 class="section__title">Liên Hệ</h2>
+          <div class="section__divider"></div>
+        </div>
+        
+        <!-- Contact Content Grid -->
+        <div class="contact__grid">
+          
+          <!-- Left Column: Contact Info & Social -->
+          <div class="contact__info" data-animate="fade-right">
+            <h3 class="contact__info-title">Cùng Làm Việc</h3>
+            <p class="contact__info-text">
+              Bạn có dự án thú vị muốn hợp tác? Hoặc đơn giản chỉ muốn trao đổi về công nghệ? 
+              Mình luôn sẵn sàng kết nối và chia sẻ ý tưởng!
+            </p>
+            
+            <!-- Contact Methods -->
+            <div class="contact__methods">
+              <div class="contact__method">
+                <div class="contact__method-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact__method-content">
+                  <div class="contact__method-label">Email</div>
+                  <a href="mailto:tinvo.bh2018@gmail.com" class="contact__method-value">
+                    tinvo.bh2018@gmail.com
+                  </a>
+                </div>
+              </div>
+              
+              <div class="contact__method">
+                <div class="contact__method-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact__method-content">
+                  <div class="contact__method-label">Vị Trí</div>
+                  <div class="contact__method-value">Việt Nam</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="contact__social">
+              <h4 class="contact__social-title">Theo Dõi Mình</h4>
+              <div class="social-links">
+                <a href="https://github.com/TINVO04" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a href="https://discord.com/users/lu2026." target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Discord">
+                  <i class="fab fa-discord"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Steam">
+                  <i class="fab fa-steam"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column: Contact Form -->
+          <div class="contact__form-wrapper" data-animate="fade-left">
+            <form class="contact__form" id="contactForm">
+              
+              <div class="form-group">
+                <label for="name" class="form-label">Tên Của Bạn</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Nguyễn Văn A" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="email" class="form-label">Email Của Bạn</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="example@gmail.com" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="subject" class="form-label">Tiêu Đề</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Hợp Tác Dự Án" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="message" class="form-label">Tin Nhắn</label>
+                <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Kể cho mình về dự án của bạn..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn--primary btn--full">
+                <span>Gửi Tin Nhắn</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+              
+            </form>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+      <!-- Footer -->
+      <footer class="footer" data-animate="fade-up">
+        <div class="footer__content">
+          <p class="footer__text">
+            © <span id="currentYear">2026</span> Tin Vo. Được tạo với <i class="fas fa-heart"></i> và đam mê
+          </p>
+          <p class="footer__text footer__text--small">
+            Xây dựng với công nghệ web hiện đại • Thiết kế tạo ấn tượng
+          </p>
+        </div>
+      </footer>
+      
+    </section>
+    
+  </main>
+  
+  <!-- ============================================
+       FLOATING MUSIC PLAYER WIDGET
+       Fixed position music player with controls
+       ============================================ -->
+  <aside class="music-player" aria-label="Music player">
+    <div class="music-player__container">
+      
+      <!-- Player Header (Collapsed State) -->
+      <div class="music-player__header">
+        <button class="music-player__toggle" aria-label="Toggle music player" aria-expanded="false">
+          <i class="fas fa-music"></i>
+        </button>
+        <div class="music-player__title">
+          <span class="music-player__title-text">Lofi Vibes</span>
+        </div>
+        <div class="music-player__visualizer" aria-hidden="true">
+          <span class="visualizer-bar"></span>
+          <span class="visualizer-bar"></span>
+          <span class="visualizer-bar"></span>
+          <span class="visualizer-bar"></span>
+        </div>
+      </div>
+      
+      <!-- Player Content (Expanded State) -->
+      <div class="music-player__content">
+        
+        <!-- Now Playing Info -->
+        <div class="music-player__info">
+          <div class="music-player__track">Background Music</div>
+          <div class="music-player__artist">Lofi Collection</div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="music-player__progress">
+          <div class="music-player__progress-bar">
+            <div class="music-player__progress-fill"></div>
+          </div>
+          <div class="music-player__time">
+            <span class="music-player__time-current">0:00</span>
+            <span class="music-player__time-duration">0:00</span>
+          </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="music-player__controls">
+          <button class="music-player__btn" id="prevBtn" aria-label="Previous track">
+            <i class="fas fa-step-backward"></i>
+          </button>
+          <button class="music-player__btn music-player__btn--play" id="playPauseBtn" aria-label="Play/Pause">
+            <i class="fas fa-play" id="playPauseIcon"></i>
+          </button>
+          <button class="music-player__btn" id="nextBtn" aria-label="Next track">
+            <i class="fas fa-step-forward"></i>
+          </button>
+        </div>
+        
+        <!-- Volume Control -->
+        <div class="music-player__volume">
+          <button class="music-player__btn music-player__btn--small" id="muteBtn" aria-label="Mute/Unmute">
+            <i class="fas fa-volume-up" id="volumeIcon"></i>
+          </button>
+          <input type="range" class="music-player__volume-slider" id="volumeSlider" min="0" max="100" value="25" aria-label="Volume control" />
+          <span class="music-player__volume-value" id="volumeValue">25%</span>
+        </div>
+        
+      </div>
+      
+    </div>
+  </aside>
+  
+  <!-- ============================================
+       BACK TO TOP BUTTON
+       Appears when scrolling down
+       ============================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  
+  <!-- ============================================
+       AUDIO ELEMENT
+       Background music source
+       ============================================ -->
+  <audio id="bgMusic" preload="auto">
+    <source src="assets/music/4.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+  
+  <!-- ============================================
+       JAVASCRIPT - Modern Pro Script
+       Main application script
+       ============================================ -->
+  <script src="script-modern.js"></script>
+  
+</body>
+</html>
